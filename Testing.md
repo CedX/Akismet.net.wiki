@@ -13,18 +13,17 @@ If you receive anything else, something is wrong in your client, data, or commun
 using Belin.Akismet;
 using System;
 
-var comment = new Comment({
-  content: "A user comment.",
-  author: new Author({
-    ipAddress: "127.0.0.1",
-    name: "viagra-test-123",
-    userAgent: "Mozilla/5.0"
-  })
-});
+var author = new Author(ipAddress: "127.0.0.1") {
+  Name = "viagra-test-123",
+  UserAgent = "Mozilla/5.0"
+};
 
-var blog = new Blog({url: "https://www.yourblog.com"})
-var result = await new Client("123YourAPIKey", blog).checkComment(comment);
-Console.WriteLine(`It should be "CheckResult.spam": ${result}`);
+var blog = new Blog("https://www.yourblog.com");
+var client = new Client("123YourAPIKey", blog);
+
+var comment = new Comment(author) { Content = "A user comment." };
+var result = await client.CheckComment(comment);
+Console.WriteLine($"It should be `CheckResult.Spam`: {result}");
 ```
 
 ## Simulate a negative result (ham)
