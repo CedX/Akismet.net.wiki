@@ -3,7 +3,7 @@ and then returns a thumbs up or thumbs down. **Performance can drop dramatically
 The more data you send Akismet about each comment, the greater the accuracy. We recommend erring on the side of including too much data.
 
 ```cs
-Task<CheckResult> Client.checkComment(comment: Comment, CancellationToken cancellationToken = default)
+Task<CheckResult> Client.checkComment(Comment comment, CancellationToken cancellationToken = default)
 ```
 
 It is important to [test Akismet](Testing) with a significant amount of real, live data in order to draw any conclusions on accuracy.
@@ -14,7 +14,7 @@ See the [Akismet API documentation](https://akismet.com/developers/detailed-docs
 
 ## Parameters
 
-### **comment**: Comment
+### Comment **comment**
 The `Comment` providing the user's message to be checked.
 
 ## Return value
@@ -24,7 +24,7 @@ A `Task` that completes with a `CheckResult` value indicating whether the given 
 > A comment classified as pervasive spam can be safely discarded.
 
 The task faults with a `HttpRequestException` when an issue occurs.
-The error `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
+The exception `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
 about what exactly was invalid about the call.
 
 It can also fault with a custom error message (provided by the `X-akismet-alert-msg` header).
