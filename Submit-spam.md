@@ -1,0 +1,53 @@
+This call is for submitting comments that weren't marked as spam but should have been.
+
+```cs
+Client.SubmitSpam(comment: Comment): Task
+```
+
+It is very important that the values you submit with this call match those of your [comment check](Comment-check) calls as closely as possible.
+In order to learn from its mistakes, Akismet needs to match your missed spam and false positive reports
+to the original [comment check](Comment-check) API calls made when the content was first posted. While it is normal for less information
+to be available for [submit spam](Submit-spam) and [submit ham](Submit-ham) calls (most comment systems and forums will not store all metadata),
+you should ensure that the values that you do send match those of the original content.
+
+See the [Akismet API documentation](https://akismet.com/developers/detailed-docs/submit-spam-missed-spam) for more information.
+
+## Parameters
+
+### **comment**: Comment
+The user's `Comment` to be submitted, incorrectly classified as ham.
+
+> [!NOTE]
+> Ideally, it should be the same object as the one passed to the original [comment check](Comment-check) API call.
+
+## Return value
+A `Task` that completes when the given `Comment` has been submitted.
+
+The task faults with a `HttpRequestException` when an issue occurs.
+The error `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
+about what exactly was invalid about the call.
+
+It can also fault with a custom error message (provided by the `X-akismet-alert-msg` header).
+See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) for more information.
+
+## Example
+
+```cs
+using Belin.Akismet;
+using System;
+using System.Net.Http;
+
+// Submits spam to the Akismet service.
+try {
+  var author = new Author(ipAddress: "192.168.123.456") { UserAgent = "Spam Bot/6.6.6" };
+  var comment = new Comment(author) { Content = "Spam!" };
+
+  var client = new Client("123YourAPIKey", new Blog("https://www.yourblog.com"));
+  await client.SubmitSpam(comment);
+
+  Console.WriteLine("The comment was successfully submitted as spam.");
+}
+catch (HttpRequestException e) {
+  Console.Error.WriteLine($"An error occurred: {e.Message}");
+}
+```
