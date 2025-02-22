@@ -30,7 +30,6 @@ using Belin.Akismet;
 using System;
 using System.Net.Http;
 
-// Verifies an Akismet API key.
 try {
   var client = new Client("123YourAPIKey", new Blog("https://www.yourblog.com"));
   var isValid = await client.VerifyKey();
