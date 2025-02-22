@@ -37,7 +37,6 @@ using Belin.Akismet;
 using System;
 using System.Net.Http;
 
-// Submits spam to the Akismet service.
 try {
   var author = new Author(ipAddress: "192.168.123.456") { UserAgent = "Spam Bot/6.6.6" };
   var comment = new Comment(author) { Content = "Spam!" };
