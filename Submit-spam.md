@@ -1,7 +1,7 @@
 This call is for submitting comments that weren't marked as spam but should have been.
 
 ```cs
-Task Client.SubmitSpam(comment: Comment, CancellationToken cancellationToken = default)
+Task Client.SubmitSpam(Comment comment, CancellationToken cancellationToken = default)
 ```
 
 It is very important that the values you submit with this call match those of your [comment check](Comment-check) calls as closely as possible.
