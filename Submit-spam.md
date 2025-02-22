@@ -14,7 +14,7 @@ See the [Akismet API documentation](https://akismet.com/developers/detailed-docs
 
 ## Parameters
 
-### **comment**: Comment
+### Comment **comment**
 The user's `Comment` to be submitted, incorrectly classified as ham.
 
 > [!NOTE]
