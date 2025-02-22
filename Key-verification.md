@@ -2,7 +2,7 @@ Key verification authenticates your API key before calling the [comment check](C
 [submit spam](Submit-spam) or [submit ham](Submit-ham) methods.
 
 ```cs
-Client.VerifyKey(): Task<bool>
+Client.VerifyKey(CancellationToken cancellationToken = default): Task<bool>
 ```
 
 This is the first call that you should make to Akismet and is especially useful
@@ -16,7 +16,7 @@ None.
 ## Return value
 A `Task` that completes with a boolean value indicating whether the client's API key is valid.
 
-The task faults with an `HttpRequestException` when an issue occurs.
+The task faults with a `HttpRequestException` when an issue occurs.
 The error `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
 about what exactly was invalid about the call.
 
