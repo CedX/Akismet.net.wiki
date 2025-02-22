@@ -2,7 +2,7 @@ Key verification authenticates your API key before calling the [comment check](C
 [submit spam](Submit-spam) or [submit ham](Submit-ham) methods.
 
 ```cs
-Client.VerifyKey(CancellationToken cancellationToken = default): Task<bool>
+Task<bool> Client.VerifyKey(CancellationToken cancellationToken = default)
 ```
 
 This is the first call that you should make to Akismet and is especially useful
