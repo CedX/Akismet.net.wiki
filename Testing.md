@@ -37,18 +37,17 @@ The Akismet API will always return a `CheckResult.Ham` response. Any other respo
 using Belin.Akismet;
 using System;
 
-var comment = new Comment({
-  content: "A user comment.",
-  author: new Author({
-    ipAddress: "127.0.0.1",
-    role: AuthorRole.administrator,
-    userAgent: "Mozilla/5.0"
-  })
-});
+var author = new Author(ipAddress: "127.0.0.1") {
+  Role = AuthorRole.Administrator,
+  UserAgent = "Mozilla/5.0"
+};
 
 var blog = new Blog("https://www.yourblog.com");
-var result = await new Client("123YourAPIKey", blog).checkComment(comment);
-Console.WriteLine(`It should be "CheckResult.ham": ${result}`);
+var client = new Client("123YourAPIKey", blog);
+
+var comment = new Comment(author) { Content = "A user comment." };
+var result = await client.CheckComment(comment);
+Console.WriteLine($"It should be `CheckResult.Ham`: {result}");
 ```
 
 ## Automated testing
@@ -59,7 +58,6 @@ That means your tests will be somewhat repeatable, in the sense that one test wo
 
 ```cs
 using Belin.Akismet;
-using System;
 
 var author = new Author(ipAddress: "127.0.0.1") { UserAgent = "Mozilla/5.0" };
 var comment = new Comment(author) { Content = "A user comment." };
