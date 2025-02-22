@@ -20,6 +20,9 @@ The user's `Comment` to be submitted, incorrectly classified as ham.
 > [!NOTE]
 > Ideally, it should be the same object as the one passed to the original [comment check](Comment-check) API call.
 
+### CancellationToken **cancellationToken**
+The token to cancel the operation.
+
 ## Return value
 A `Task` that completes when the given `Comment` has been submitted.
 
