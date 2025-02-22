@@ -2,7 +2,7 @@ This call is intended for the submission of false positives - items that were in
 It takes identical arguments as [comment check](Comment-check) and [submit spam](Submit-spam).
 
 ```cs
-Task Client.SubmitHam(comment: Comment, CancellationToken cancellationToken = default)
+Task Client.SubmitHam(Comment comment, CancellationToken cancellationToken = default)
 ```
 
 Remember that, as explained in the [submit spam](Submit-spam) documentation, you should ensure
@@ -12,7 +12,7 @@ See the [Akismet API documentation](https://akismet.com/developers/detailed-docs
 
 ## Parameters
 
-### **comment**: Comment
+### Comment **comment**
 The user's `Comment` to be submitted, incorrectly classified as spam.
 
 > [!NOTE]
@@ -22,7 +22,7 @@ The user's `Comment` to be submitted, incorrectly classified as spam.
 A `Task` that completes when the given `Comment` has been submitted.
 
 The task faults with a `HttpRequestException` when an issue occurs.
-The error `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
+The exception `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
 about what exactly was invalid about the call.
 
 It can also fault with a custom error message (provided by the `X-akismet-alert-msg` header).
