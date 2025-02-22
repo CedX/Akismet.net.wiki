@@ -2,7 +2,7 @@ This call is intended for the submission of false positives - items that were in
 It takes identical arguments as [comment check](Comment-check) and [submit spam](Submit-spam).
 
 ```cs
-Client.SubmitHam(comment: Comment, CancellationToken cancellationToken = default): Task
+Task Client.SubmitHam(comment: Comment, CancellationToken cancellationToken = default)
 ```
 
 Remember that, as explained in the [submit spam](Submit-spam) documentation, you should ensure
