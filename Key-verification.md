@@ -17,7 +17,7 @@ None.
 A `Task` that completes with a boolean value indicating whether the client's API key is valid.
 
 The task faults with a `HttpRequestException` when an issue occurs.
-The error `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
+The exception `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
 about what exactly was invalid about the call.
 
 It can also faults with a custom error message (provided by the `X-akismet-alert-msg` header).
