@@ -20,8 +20,8 @@ var author = new Author(ipAddress: "127.0.0.1") {
 
 var blog = new Blog("https://www.yourblog.com");
 var client = new Client("123YourAPIKey", blog);
-
 var comment = new Comment(author) { Content = "A user comment." };
+
 var result = await client.CheckComment(comment);
 Console.WriteLine($"It should be `CheckResult.Spam`: {result}");
 ```
@@ -43,8 +43,8 @@ var author = new Author(ipAddress: "127.0.0.1") {
 
 var blog = new Blog("https://www.yourblog.com");
 var client = new Client("123YourAPIKey", blog);
-
 var comment = new Comment(author) { Content = "A user comment." };
+
 var result = await client.CheckComment(comment);
 Console.WriteLine($"It should be `CheckResult.Ham`: {result}");
 ```
