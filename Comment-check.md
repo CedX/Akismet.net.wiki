@@ -17,6 +17,9 @@ See the [Akismet API documentation](https://akismet.com/developers/detailed-docs
 ### Comment **comment**
 The `Comment` providing the user's message to be checked.
 
+### CancellationToken **cancellationToken**
+The token to cancel the operation.
+
 ## Return value
 A `Task` that completes with a `CheckResult` value indicating whether the given `Comment` is ham, spam or pervasive spam.
 
