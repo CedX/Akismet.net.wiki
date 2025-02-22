@@ -61,13 +61,11 @@ That means your tests will be somewhat repeatable, in the sense that one test wo
 using Belin.Akismet;
 using System;
 
+var author = new Author(ipAddress: "127.0.0.1") { UserAgent = "Mozilla/5.0" };
+var comment = new Comment(author) { Content = "A user comment." };
+
 var blog = new Blog("https://www.yourblog.com");
 var client = new Client("123YourAPIKey", blog) { IsTest = true };
-
-var comment = new Comment({
-  content: "A user comment.",
-  author: new Author({ipAddress: "127.0.0.1", userAgent: "Mozilla/5.0"})
-});
 
 // It should not influence subsequent calls.
 await client.CheckComment(comment);
