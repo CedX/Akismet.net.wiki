@@ -18,8 +18,7 @@ var author = new Author(ipAddress: "127.0.0.1") {
   UserAgent = "Mozilla/5.0"
 };
 
-var blog = new Blog("https://www.yourblog.com");
-var client = new Client("123YourAPIKey", blog);
+var client = new Client("123YourAPIKey", "https://www.yourblog.com");
 var comment = new Comment(author) { Content = "A user comment." };
 
 var result = await client.CheckComment(comment);
@@ -41,8 +40,7 @@ var author = new Author(ipAddress: "127.0.0.1") {
   UserAgent = "Mozilla/5.0"
 };
 
-var blog = new Blog("https://www.yourblog.com");
-var client = new Client("123YourAPIKey", blog);
+var client = new Client("123YourAPIKey", "https://www.yourblog.com");
 var comment = new Comment(author) { Content = "A user comment." };
 
 var result = await client.CheckComment(comment);
@@ -59,10 +57,8 @@ That means your tests will be somewhat repeatable, in the sense that one test wo
 using Belin.Akismet;
 
 var author = new Author(ipAddress: "127.0.0.1") { UserAgent = "Mozilla/5.0" };
+var client = new Client("123YourAPIKey", "https://www.yourblog.com") { IsTest = true };
 var comment = new Comment(author) { Content = "A user comment." };
-
-var blog = new Blog("https://www.yourblog.com");
-var client = new Client("123YourAPIKey", blog) { IsTest = true };
 
 // It should not influence subsequent calls.
 await client.CheckComment(comment);
