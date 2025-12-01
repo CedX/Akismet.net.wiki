@@ -75,14 +75,14 @@ Test-AkismetComment -Client $client -Comment $comment
 
 ### Parameters
 
-#### **-Client** [Client]
-The `Client` instance used to submit the comment.
+#### **-Client** &lt;Client&gt;
+The `[Client]` instance used to submit the comment.
 
-#### **-Comment** [Comment]
-The `Comment` providing the user's message to be checked.
+#### **-Comment** &lt;Comment&gt;
+The `[Comment]` providing the user's message to be checked.
 
 ### Return value
-A `CheckResult` value indicating whether the given `Comment` is `"Ham"`, `"Spam"` or `"PervasiveSpam"`.
+A `[CheckResult]` value indicating whether the given `Comment` is `"Ham"`, `"Spam"` or `"PervasiveSpam"`.
 
 > [!TIP]
 > A comment classified as `"PervasiveSpam"` can be safely discarded.
