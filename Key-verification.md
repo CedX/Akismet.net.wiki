@@ -78,5 +78,5 @@ $isValid = Test-AkismetApiKey "123YourAPIKey" -Blog "https://www.yourblog.com"
 Write-Output ($isValid ? "The API key is valid." : "The API key is invalid.")
 ```
 
-See the [source code](https://github.com/cedx/akismet.ps1/tree/main/src/Akismet.Cmdlets) for detailed information
+See the [source code](https://github.com/cedx/akismet.net/tree/main/src/Akismet.Cmdlets) for detailed information
 about the `New-AkismetClient` and `New-AkismetBlog` classes, and their parameters.
