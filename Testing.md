@@ -59,10 +59,10 @@ That means your tests will be somewhat repeatable, in the sense that one test wo
 using Belin.Akismet;
 
 var author = new Author(ipAddress: "127.0.0.1") { UserAgent = "Mozilla/5.0" };
-var client = new Client("123YourAPIKey", "https://www.yourblog.com") { IsTest = true };
 var comment = new Comment(author) { Content = "A user comment." };
 
 // It should not influence subsequent calls.
+var client = new Client("123YourAPIKey", "https://www.yourblog.com") { IsTest = true };
 await client.CheckComment(comment);
 ```
 
