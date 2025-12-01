@@ -1,15 +1,18 @@
 ## Requirements
 Before installing **Akismet for .NET**, you need to make sure you have the [.NET SDK](https://learn.microsoft.com/en-us/dotnet/core/sdk)
-and the [.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/tools) tool up and running.
+and/or [PowerShell](https://learn.microsoft.com/en-us/powershell) up and running.
 		
-You can verify if you're already good to go with the following command:
+You can verify if you're already good to go with the following commands:
 
 ```shell
+# .NET
 dotnet --version
-# 9.0.102
+
+# PowerShell
+pwsh --version
 ```
 
-## Installing with NuGet package manager
+## Installing the .NET library with NuGet package manager
 
 ### 1. Install it
 From a command prompt, run:
