@@ -1,27 +1,28 @@
 This call is intended for the submission of false positives - items that were incorrectly classified as spam by Akismet.
 It takes identical arguments as [comment check](Comment-check) and [submit spam](Submit-spam).
 
-```cs
-Task Client.SubmitHam(Comment comment, CancellationToken cancellationToken = default)
-```
-
 Remember that, as explained in the [submit spam](Submit-spam) documentation, you should ensure
 that any values you're passing here match up with the original and corresponding [comment check](Comment-check) call.
 
 See the [Akismet API documentation](https://akismet.com/developers/detailed-docs/submit-ham-false-positives) for more information.
 
-## Parameters
+## .NET/C#
+```cs
+Task Client.SubmitHam(Comment comment, CancellationToken cancellationToken = default)
+```
 
-### Comment **comment**
+### Parameters
+
+#### Comment **comment**
 The user's `Comment` to be submitted, incorrectly classified as spam.
 
 > [!NOTE]
 > Ideally, it should be the same object as the one passed to the original [comment check](Comment-check) API call.
 
-### CancellationToken **cancellationToken**
+#### CancellationToken **cancellationToken**
 The token to cancel the operation.
 
-## Return value
+### Return value
 A `Task` that completes when the given `Comment` has been submitted.
 
 The task faults with a `HttpRequestException` when an issue occurs.
@@ -31,8 +32,7 @@ about what exactly was invalid about the call.
 It can also fault with a custom error message (provided by the `X-akismet-alert-msg` header).
 See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) for more information.
 
-## Example
-
+### Example
 ```cs
 using Belin.Akismet;
 using System;
