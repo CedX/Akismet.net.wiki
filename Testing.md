@@ -2,7 +2,9 @@ When you will integrate this library with your own application, you will of cour
 Often we see developers get ahead of themselves, making a few trivial API calls with minimal values
 and drawing the wrong conclusions about Akismet's accuracy.
 
-## Simulate a positive result (spam)
+## .NET/C#
+
+### Simulate a positive result (spam)
 Make a [comment check](Comment-check) API call with the `Author.Name` set to `"viagra-test-123"`
 or `Author.Email` set to `"akismet-guaranteed-spam@example.com"`. Populate all other required fields with typical values.
 
@@ -25,7 +27,7 @@ var result = await client.CheckComment(comment);
 Console.WriteLine($"It should be `CheckResult.Spam`: {result}");
 ```
 
-## Simulate a negative result (ham)
+### Simulate a negative result (ham)
 Make a [comment check](Comment-check) API call with the `Author.Role` set to `"administrator"`
 and all other required fields populated with typical values.
 
@@ -47,7 +49,7 @@ var result = await client.CheckComment(comment);
 Console.WriteLine($"It should be `CheckResult.Ham`: {result}");
 ```
 
-## Automated testing
+### Automated testing
 Enable the `Client.IsTest` option in your tests.
 
 That will tell Akismet not to change its behaviour based on those API calls: they will have no training effect.
