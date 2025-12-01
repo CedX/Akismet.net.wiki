@@ -9,10 +9,10 @@ Add Akismet to your [.NET](https://dotnet.microsoft.com) and [PowerShell](https:
 Install the latest version of **Akismet for .NET** with your package manager:
 
 ```shell
-# .NET/NuGet
+# .NET with NuGet
 dotnet add package Belin.Akismet
 
-# PowerShell/PSResourceGet
+# PowerShell with PSResourceGet
 Install-PSResource Akismet
 ```
 
