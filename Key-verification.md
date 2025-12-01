@@ -79,4 +79,4 @@ Write-Output ($isValid ? "The API key is valid." : "The API key is invalid.")
 ```
 
 See the [source code](https://github.com/cedx/akismet.ps1/tree/main/src/Akismet.Cmdlets) for detailed information
-about the `New-AkismetClient` and `New-AkismetBlog` classes, and their properties and methods.
+about the `New-AkismetClient` and `New-AkismetBlog` classes, and their parameters.
