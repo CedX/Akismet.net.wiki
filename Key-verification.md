@@ -53,10 +53,10 @@ Test-AkismetApiKey -ApiKey "123YourAPIKey" -Blog "https://www.yourblog.com"
 
 ### Parameters
 
-#### **-ApiKey** [string]
+#### **-ApiKey** &lt;string&gt;
 The Akismet API key.
 
-#### **-Blog** [object]
+#### **-Blog** &lt;object&gt;
 The front page or home URL of the instance making requests.
 
 ### Return value
