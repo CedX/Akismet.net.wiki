@@ -1,21 +1,22 @@
 Key verification authenticates your API key before calling the [comment check](Comment-check),
 [submit spam](Submit-spam) or [submit ham](Submit-ham) methods.
 
-```cs
-Task<bool> Client.VerifyKey(CancellationToken cancellationToken = default)
-```
-
 This is the first call that you should make to Akismet and is especially useful
 if you will have multiple users with their own Akismet subscriptions using your application.
 
 See the [Akismet API documentation](https://akismet.com/developers/detailed-docs/key-verification) for more information.
 
-## Parameters
+## .NET/C#
+```cs
+Task<bool> Client.VerifyKey(CancellationToken cancellationToken = default)
+```
 
-### CancellationToken **cancellationToken**
+### Parameters
+
+#### CancellationToken **cancellationToken**
 The token to cancel the operation.
 
-## Return value
+### Return value
 A `Task` that completes with a boolean value indicating whether the client's API key is valid.
 
 The task faults with a `HttpRequestException` when an issue occurs.
@@ -25,7 +26,7 @@ about what exactly was invalid about the call.
 It can also fault with a custom error message (provided by the `X-akismet-alert-msg` header).
 See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) for more information.
 
-## Example
+### Example
 
 ```cs
 using Belin.Akismet;
@@ -42,5 +43,5 @@ catch (HttpRequestException e) {
 }
 ```
 
-See the [source code](https://github.com/cedx/akismet.net/tree/main/src) for detailed information
+See the [source code](https://github.com/cedx/akismet.net/tree/main/src/Akismet) for detailed information
 about the `Client` and `Blog` classes, and their properties and methods.
