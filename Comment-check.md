@@ -35,7 +35,6 @@ It can also fault with a custom error message (provided by the `X-akismet-alert-
 See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) for more information.
 
 ### Example
-
 ```cs
 using Belin.Akismet;
 using System;
@@ -74,15 +73,15 @@ about the `Author`, `Blog` and `Comment` classes, and their properties.
 Test-AkismetComment -Client $client -Comment $comment
 ```
 
-## Parameters
+### Parameters
 
-### **-Client** [Client]
+#### **-Client** [Client]
 The `Client` instance used to submit the comment.
 
-### **-Comment** [Comment]
+#### **-Comment** [Comment]
 The `Comment` providing the user's message to be checked.
 
-## Return value
+### Return value
 A `CheckResult` value indicating whether the given `Comment` is `"Ham"`, `"Spam"` or `"PervasiveSpam"`.
 
 > [!TIP]
@@ -95,31 +94,30 @@ about what exactly was invalid about the call.
 It can also fault with a custom error message (provided by the `X-akismet-alert-msg` header).
 See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) for more information.
 
-## Example
-
-```powershell
+### Example
+```pwsh
 Import-Module Akismet
 
 $author = @{
-	Email = "john.doe@domain.com"
-	IPAddress = "192.168.0.1"
-	Name = "John Doe"
-	Role = "guest"
-	UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:144.0) Gecko/20100101 Firefox/144.0"
+  Email = "john.doe@domain.com"
+  IPAddress = "192.168.0.1"
+  Name = "John Doe"
+  Role = "guest"
+  UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:144.0) Gecko/20100101 Firefox/144.0"
 }
 
 $comment = @{
-	Author = New-AkismetAuthor @author
-	Date = Get-Date
-	Content = "A user comment."
-	Referrer = "https://github.com/cedx/akismet.ps1"
-	Type = "contact-form"
+  Author = New-AkismetAuthor @author
+  Date = Get-Date
+  Content = "A user comment."
+  Referrer = "https://github.com/cedx/akismet.ps1"
+  Type = "contact-form"
 }
 
 $blog = @{
-	Charset = "utf-8"
-	Languages = , "fr"
-	Url = "https://www.yourblog.com"
+  Charset = "utf-8"
+  Languages = , "fr"
+  Url = "https://www.yourblog.com"
 }
 
 $client = New-AkismetClient -ApiKey "123YourAPIKey" -Blog (New-AkismetBlog @blog)
@@ -127,5 +125,5 @@ $result = Test-AkismetComment -Client $client -Comment (New-AkismetComment @comm
 Write-Output ($result -eq "Ham" ? "The comment is ham." : "The comment is spam.")
 ```
 
-See the [source code](https://github.com/cedx/akismet.net/tree/main/src) for detailed information
-about the `Author`, `Blog` and `Comment` classes, and their properties.
+See the [source code](https://github.com/cedx/akismet.net/tree/main/src/Akismet.Cmdlets) for detailed information
+about the `New-AkismetAuthor`, `New-AkismetBlog` and `New-AkismetComment` cmdlets, and their parameters.
