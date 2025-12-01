@@ -53,3 +53,8 @@ catch (HttpRequestException e) {
   Console.Error.WriteLine($"An error occurred: {e.Message}");
 }
 ```
+
+## PowerShell
+```pwsh
+Submit-AkismetHam -Client $client -Comment $comment
+```
