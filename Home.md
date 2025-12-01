@@ -1,16 +1,19 @@
 Used by millions of websites, [Akismet](https://akismet.com) filters out hundreds of millions of spam comments from the Web every day.
-Add Akismet to your [.NET](https://dotnet.microsoft.com) applications so you don't have to worry about spam again.
+Add Akismet to your [.NET](https://dotnet.microsoft.com) and [PowerShell](https://learn.microsoft.com/en-us/powershell) applications so you don't have to worry about spam again.
 
 > [!WARNING]
 > The Akismet service requires an API key.
 > If you are not already registered, [sign up for an Akismet account](https://akismet.com/developers).
 
 ## Quick start
-Install the latest version of **Akismet for .NET** with [NuGet](https://www.nuget.org) package manager:
+Install the latest version of **Akismet for .NET** with your package manager:
 
 ```shell
-# At the root of your project folder...
+# .NET/NuGet
 dotnet add package Belin.Akismet
+
+# PowerShell/PSResourceGet
+Install-PSResource Akismet
 ```
 
 For detailed instructions, see the [installation guide](Installation).
