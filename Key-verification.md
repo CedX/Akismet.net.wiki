@@ -45,3 +45,38 @@ catch (HttpRequestException e) {
 
 See the [source code](https://github.com/cedx/akismet.net/tree/main/src/Akismet) for detailed information
 about the `Client` and `Blog` classes, and their properties and methods.
+
+## PowerShell
+```pwsh
+Test-AkismetApiKey -ApiKey "123YourAPIKey" -Blog "https://www.yourblog.com"
+```
+
+### Parameters
+
+#### **-ApiKey** [string]
+The Akismet API key.
+
+#### **-Blog** [object]
+The front page or home URL of the instance making requests.
+
+### Return value
+A boolean value indicating whether the specified API key is valid.
+
+The cmdlet throws a `HttpRequestException` error when an issue occurs.
+The exception `Message` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header,
+about what exactly was invalid about the call.
+
+It can also fault with a custom error message (provided by the `X-akismet-alert-msg` header).
+See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) for more information.
+
+### Example
+
+```powershell
+Import-Module Akismet
+
+$isValid = Test-AkismetApiKey "123YourAPIKey" -Blog "https://www.yourblog.com"
+Write-Output ($isValid ? "The API key is valid." : "The API key is invalid.")
+```
+
+See the [source code](https://github.com/cedx/akismet.ps1/tree/main/src/Akismet.Cmdlets) for detailed information
+about the `New-AkismetClient` and `New-AkismetBlog` classes, and their properties and methods.
